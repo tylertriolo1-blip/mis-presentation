@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategic Information Technology — VSB2006</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0B1220',
+            surface: '#101B33',
+            border: '#223152',
+            primary: '#EAF0FF',
+            secondary: '#B7C3E0',
+            accent: '#3B82F6',
+            green: '#22C55E',
+            amber: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0B1220; color: #EAF0FF; }
+
+    /* Floating card animation */
+    @keyframes float1 { 0%,100%{transform:translateY(0px) rotate(-6deg)} 50%{transform:translateY(-12px) rotate(-6deg)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0px) rotate(5deg)} 50%{transform:translateY(-16px) rotate(5deg)} }
+    @keyframes float3 { 0%,100%{transform:translateY(0px) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(-3deg)} }
+    @keyframes float4 { 0%,100%{transform:translateY(0px) rotate(8deg)} 50%{transform:translateY(-14px) rotate(8deg)} }
+
+    .float1 { animation: float1 5s ease-in-out infinite; }
+    .float2 { animation: float2 6s ease-in-out infinite; }
+    .float3 { animation: float3 4.5s ease-in-out infinite; }
+    .float4 { animation: float4 7s ease-in-out infinite; }
+
+    /* Gradient backgrounds */
+    .hero-glow {
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%);
+    }
+    .hero-grid {
+      background-image: linear-gradient(rgba(34,49,82,0.4) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(34,49,82,0.4) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 30%, transparent 80%);
+    }
+    .section-divider { border-top: 1px solid #223152; }
+
+    /* Pipeline arrow */
+    .arrow-right::after {
+      content: '→';
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      color: #3B82F6; font-size: 1.25rem;
+    }
+
+    /* Nav link active */
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: #EAF0FF; }
+
+    /* Chip styles */
+    .metric-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ─── NAV ─── -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-border/40 backdrop-blur-md" style="background:rgba(11,18,32,0.85)">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-14">
+      <span class="text-sm font-semibold tracking-wide text-accent">VSB2006</span>
+      <div class="hidden md:flex items-center gap-6 text-sm text-secondary">
+        <a href="#what-is-mis" class="nav-link">MIS</a>
+        <a href="#systems" class="nav-link">Systems</a>
+        <a href="#data" class="nav-link">Data</a>
+        <a href="#transform" class="nav-link">Transformation</a>
+        <a href="#ai" class="nav-link">AI</a>
+        <a href="#demo" class="nav-link">Demo</a>
+      </div>
+      <a href="#demo" class="text-xs font-medium px-4 py-2 rounded-full bg-accent text-white hover:bg-blue-400 transition-colors">Try Demo</a>
+    </div>
+  </nav>
+
+  <!-- ─── 1. HERO ─── -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center text-center pt-14 overflow-hidden hero-glow">
+    <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+
+    <!-- Floating card: CRM -->
+    <div class="absolute left-[4%] top-[22%] float1 z-10 hidden lg:block">
+      <div class="rounded-2xl border border-border bg-surface px-5 py-4 shadow-2xl text-left w-52" style="box-shadow:0 0 40px rgba(59,130,246,0.15)">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-accent flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+          </div>
+          <span class="text-xs font-semibold text-primary">CRM System</span>
+        </div>
+        <div class="text-xs text-secondary space-y-1">
+          <div class="flex justify-between"><span>Active leads</span><span class="text-green font-medium">2,847</span></div>
+          <div class="flex justify-between"><span>Conversion</span><span class="text-accent font-medium">34%</span></div>
+          <div class="flex justify-between"><span>NPS Score</span><span class="text-primary font-medium">72</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating card: ERP -->
+    <div class="absolute right-[4%] top-[20%] float2 z-10 hidden lg:block">
+      <div class="rounded-2xl border border-border bg-surface px-5 py-4 shadow-2xl text-left w-52" style="box-shadow:0 0 40px rgba(34,197,94,0.12)">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-green flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </div>
+          <span class="text-xs font-semibold text-primary">ERP Dashboard</span>
+        </div>
+        <div class="text-xs text-secondary space-y-1">
+          <div class="flex justify-between"><span>Inventory sync</span><span class="text-green font-medium">✓ Live</span></div>
+          <div class="flex justify-between"><span>Open POs</span><span class="text-primary font-medium">148</span></div>
+          <div class="flex justify-between"><span>On-time fill</span><span class="text-accent font-medium">98.2%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating chip: SCM -->
+    <div class="absolute left-[7%] bottom-[28%] float3 z-10 hidden lg:block">
+      <div class="rounded-2xl border border-border bg-surface px-5 py-4 shadow-2xl text-left w-48" style="box-shadow:0 0 40px rgba(245,158,11,0.1)">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-amber flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="text-xs font-semibold text-primary">SCM</span>
+        </div>
+        <div class="text-xs text-secondary space-y-1">
+          <div class="flex justify-between"><span>Suppliers</span><span class="text-primary font-medium">63</span></div>
+          <div class="flex justify-between"><span>Lead time</span><span class="text-green font-medium">↓ 18%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating metric: Decision -->
+    <div class="absolute right-[6%] bottom-[26%] float4 z-10 hidden lg:block">
+      <div class="rounded-2xl border border-border bg-surface px-5 py-4 shadow-2xl text-left w-52" style="box-shadow:0 0 40px rgba(59,130,246,0.1)">
+        <p class="text-xs text-secondary mb-1">Decision cycle time</p>
+        <p class="text-2xl font-bold text-primary">−62%</p>
+        <p class="text-xs text-green font-medium mt-1">↑ with integrated BI</p>
+        <div class="mt-3 flex gap-1">
+          <div class="h-1 flex-1 rounded bg-accent opacity-60"></div>
+          <div class="h-1 flex-1 rounded bg-accent opacity-80"></div>
+          <div class="h-1 flex-1 rounded bg-accent"></div>
+          <div class="h-1 flex-1 rounded bg-border"></div>
+          <div class="h-1 flex-1 rounded bg-border"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main hero text -->
+    <div class="relative z-20 max-w-4xl px-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border text-xs text-secondary mb-8">
+        <span class="w-2 h-2 rounded-full bg-green inline-block"></span>
+        Midterm Presentation Site — Spring 2026
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-primary leading-[1.05] mb-6">
+        Strategic<br/>
+        <span class="text-accent">Information</span><br/>
+        Technology
+      </h1>
+      <p class="text-xl md:text-2xl text-secondary font-normal mb-4 leading-relaxed">
+        How IT and Information Systems<br class="hidden md:block"/> Drive Business Strategy
+      </p>
+      <p class="text-sm text-secondary/60 mb-10">VSB2006 · Prof. Andreas Graesser · Villanova School of Business</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#what-is-mis" class="px-8 py-3.5 rounded-full bg-accent text-white font-semibold text-sm hover:bg-blue-400 transition-colors shadow-lg shadow-blue-500/20">
+          Explore the Course
+        </a>
+        <a href="#systems" class="px-8 py-3.5 rounded-full border border-border text-secondary font-semibold text-sm hover:text-primary hover:border-accent/60 transition-colors">
+          See Systems Map
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-5 h-5 text-secondary/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ─── 2. WHAT IS MIS? ─── -->
+  <section id="what-is-mis" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 1</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">What is MIS?</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">Management Information Systems sits at the intersection of people, processes, data, and technology — all in service of better decisions.</p>
+      </div>
+
+      <!-- 4-pillar grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+        <div class="rounded-2xl bg-surface border border-border p-6 text-center hover:border-accent/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary text-sm mb-2">People</h3>
+          <p class="text-xs text-secondary">Users, managers, IT staff, stakeholders</p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-border p-6 text-center hover:border-accent/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-green/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary text-sm mb-2">Processes</h3>
+          <p class="text-xs text-secondary">Workflows, rules, business logic</p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-border p-6 text-center hover:border-accent/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-amber/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary text-sm mb-2">Data</h3>
+          <p class="text-xs text-secondary">Structured records, transactions, analytics</p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-border p-6 text-center hover:border-accent/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary text-sm mb-2">Technology</h3>
+          <p class="text-xs text-secondary">Infrastructure, applications, platforms</p>
+        </div>
+      </div>
+
+      <!-- Value statement -->
+      <div class="rounded-2xl border border-border bg-surface p-10 text-center max-w-3xl mx-auto">
+        <p class="text-2xl md:text-3xl font-semibold text-primary leading-snug mb-4">
+          "MIS is not about the technology.<br/>It's about what the technology <span class="text-accent">enables</span>."
+        </p>
+        <p class="text-secondary text-sm">Effective MIS improves organizational performance by connecting the right information to the right decision-maker at the right time.</p>
+        <div class="flex flex-wrap justify-center gap-2 mt-6">
+          <span class="metric-chip border border-green/30 text-green bg-green/5">↑ Decision quality</span>
+          <span class="metric-chip border border-accent/30 text-accent bg-accent/5">↓ Information lag</span>
+          <span class="metric-chip border border-amber/30 text-amber bg-amber/5">↑ Process efficiency</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 3. CORE ENTERPRISE SYSTEMS ─── -->
+  <section id="systems" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 2</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">Core Enterprise Systems</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">CRM, SCM, and ERP are the three pillars of enterprise IT. Their integration is what creates business value.</p>
+      </div>
+
+      <!-- Systems map row -->
+      <div class="flex flex-col md:flex-row items-stretch gap-0 mb-12 max-w-5xl mx-auto">
+        <!-- CRM -->
+        <div class="flex-1 rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl border border-border bg-surface p-8 relative">
+          <div class="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+          </div>
+          <h3 class="font-bold text-primary text-xl mb-1">CRM</h3>
+          <p class="text-xs text-accent font-medium mb-3">Customer Relationship Management</p>
+          <p class="text-secondary text-sm mb-4">Tracks the customer lifecycle — from lead to loyal customer. Centralizes sales, marketing, and service data.</p>
+          <ul class="space-y-1.5 text-xs text-secondary">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent inline-block"></span>Sales pipeline & forecasting</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent inline-block"></span>Customer segmentation</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent inline-block"></span>Service ticket tracking</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent inline-block"></span>e.g., Salesforce, HubSpot</li>
+          </ul>
+        </div>
+
+        <!-- Arrow connector -->
+        <div class="hidden md:flex items-center justify-center bg-surface border-t border-b border-border px-3" style="min-width:48px">
+          <div class="flex flex-col items-center gap-1">
+            <svg class="w-5 h-5 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </div>
+        </div>
+
+        <!-- ERP -->
+        <div class="flex-1 border border-border bg-surface p-8 relative">
+          <div class="w-10 h-10 rounded-xl bg-green/15 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </div>
+          <h3 class="font-bold text-primary text-xl mb-1">ERP</h3>
+          <p class="text-xs text-green font-medium mb-3">Enterprise Resource Planning</p>
+          <p class="text-secondary text-sm mb-4">The operational backbone. Integrates finance, HR, manufacturing, and logistics into one unified system of record.</p>
+          <ul class="space-y-1.5 text-xs text-secondary">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green inline-block"></span>General ledger & finance</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green inline-block"></span>HR & payroll</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green inline-block"></span>Inventory & production</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green inline-block"></span>e.g., SAP, Oracle, NetSuite</li>
+          </ul>
+        </div>
+
+        <!-- Arrow connector -->
+        <div class="hidden md:flex items-center justify-center bg-surface border-t border-b border-border px-3" style="min-width:48px">
+          <div class="flex flex-col items-center gap-1">
+            <svg class="w-5 h-5 text-accent/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </div>
+        </div>
+
+        <!-- SCM -->
+        <div class="flex-1 rounded-b-2xl md:rounded-bl-none md:rounded-r-2xl border border-border bg-surface p-8">
+          <div class="w-10 h-10 rounded-xl bg-amber/15 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-bold text-primary text-xl mb-1">SCM</h3>
+          <p class="text-xs text-amber font-medium mb-3">Supply Chain Management</p>
+          <p class="text-secondary text-sm mb-4">Manages the flow of goods, information, and finances from suppliers to end customers — reducing cost and risk.</p>
+          <ul class="space-y-1.5 text-xs text-secondary">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amber inline-block"></span>Demand forecasting</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amber inline-block"></span>Supplier management</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amber inline-block"></span>Logistics & distribution</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amber inline-block"></span>e.g., SAP SCM, Blue Yonder</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Integration callout -->
+      <div class="text-center">
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-accent/30 bg-accent/5 text-sm text-secondary">
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          Integration between CRM ↔ ERP ↔ SCM is what eliminates data silos and enables real-time decisions
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 4. DATA → INSIGHT → DECISION ─── -->
+  <section id="data" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 3</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">Data → Insight → Decision</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">The value of data comes from transforming raw records into actionable intelligence.</p>
+      </div>
+
+      <!-- Three-step flow -->
+      <div class="grid md:grid-cols-3 gap-6 mb-14">
+        <div class="rounded-2xl border border-border bg-surface p-8 relative">
+          <div class="w-10 h-10 rounded-full border-2 border-accent flex items-center justify-center mb-6 text-accent font-bold text-lg">1</div>
+          <h3 class="text-xl font-bold text-primary mb-3">Relational Databases</h3>
+          <p class="text-secondary text-sm mb-4">Structured data stored in tables with relationships. SQL is the standard language for querying and manipulating data.</p>
+          <div class="rounded-lg border border-border bg-base p-3 text-xs font-mono text-green">
+            SELECT customer, SUM(revenue)<br/>
+            FROM orders<br/>
+            WHERE region = 'NE'<br/>
+            GROUP BY customer;
+          </div>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-8">
+          <div class="w-10 h-10 rounded-full border-2 border-accent flex items-center justify-center mb-6 text-accent font-bold text-lg">2</div>
+          <h3 class="text-xl font-bold text-primary mb-3">BI & Analytics</h3>
+          <p class="text-secondary text-sm mb-4">Business Intelligence tools aggregate, clean, and model data to surface patterns and trends invisible in raw records.</p>
+          <!-- Mini bar chart -->
+          <div class="flex items-end gap-2 h-16 overflow-hidden">
+            <div class="flex-1 bg-accent/30 rounded-t" style="height:38%"></div>
+            <div class="flex-1 bg-accent/50 rounded-t" style="height:55%"></div>
+            <div class="flex-1 bg-accent/60 rounded-t" style="height:68%"></div>
+            <div class="flex-1 bg-accent/80 rounded-t" style="height:82%"></div>
+            <div class="flex-1 bg-accent rounded-t" style="height:92%"></div>
+            <div class="flex-1 bg-green rounded-t" style="height:100%"></div>
+          </div>
+          <p class="text-xs text-secondary mt-2">Revenue trend — Q1 to Q6</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-8">
+          <div class="w-10 h-10 rounded-full border-2 border-accent flex items-center justify-center mb-6 text-accent font-bold text-lg">3</div>
+          <h3 class="text-xl font-bold text-primary mb-3">Decision Support</h3>
+          <p class="text-secondary text-sm mb-4">Dashboards, KPIs, and alerts put the right metrics in front of decision-makers at the right time. Less gut — more evidence.</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg border border-border bg-base p-2 text-center">
+              <p class="text-secondary">Margin</p>
+              <p class="text-green font-bold text-lg">23.4%</p>
+            </div>
+            <div class="rounded-lg border border-border bg-base p-2 text-center">
+              <p class="text-secondary">CSAT</p>
+              <p class="text-accent font-bold text-lg">4.7★</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <p class="text-secondary text-sm">Tools: <span class="text-accent">SQL · Tableau · Power BI · Google BigQuery · Excel · Python/Pandas</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 5. DIGITAL TRANSFORMATION ─── -->
+  <section id="transform" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 4</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">Digital Transformation</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">Technology doesn't just automate existing processes — it enables entirely new business models and competitive advantages.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <!-- Left: what it is -->
+        <div class="rounded-2xl border border-border bg-surface p-8">
+          <h3 class="text-lg font-semibold text-primary mb-6">What Changes</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-primary">Speed</p>
+                <p class="text-xs text-secondary">Decisions and processes that took days now take minutes. Real-time data eliminates reporting lag.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-lg bg-green/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-primary">Scale</p>
+                <p class="text-xs text-secondary">Cloud and SaaS platforms allow small firms to operate with the infrastructure of large enterprises.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-lg bg-amber/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-primary">Automation</p>
+                <p class="text-xs text-secondary">Routine tasks — data entry, routing, approvals — are handled by systems, freeing people for higher-value work.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-primary">Better Decisions</p>
+                <p class="text-xs text-secondary">Data-driven culture replaces hierarchy-driven approvals with evidence-based choices at every level.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: competitive advantage model -->
+        <div class="rounded-2xl border border-border bg-surface p-8">
+          <h3 class="text-lg font-semibold text-primary mb-6">Competitive Advantage Framework</h3>
+          <div class="space-y-3">
+            <div class="rounded-xl border border-border bg-base p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-secondary uppercase tracking-wide">Before Transformation</span>
+                <span class="metric-chip border border-border text-secondary text-xs">Baseline</span>
+              </div>
+              <div class="flex gap-3 text-xs text-secondary">
+                <span>Manual processes</span><span>·</span><span>Siloed data</span><span>·</span><span>Slow cycles</span>
+              </div>
+            </div>
+            <div class="flex justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+            <div class="rounded-xl border border-accent/30 bg-accent/5 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-accent uppercase tracking-wide">Digital Capabilities</span>
+                <span class="metric-chip border border-accent/30 text-accent text-xs bg-accent/10">Transformation</span>
+              </div>
+              <div class="flex gap-3 text-xs text-accent/80">
+                <span>Automation</span><span>·</span><span>Integration</span><span>·</span><span>Analytics</span>
+              </div>
+            </div>
+            <div class="flex justify-center">
+              <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+            <div class="rounded-xl border border-green/30 bg-green/5 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-green uppercase tracking-wide">After Transformation</span>
+                <span class="metric-chip border border-green/30 text-green text-xs bg-green/10">Competitive Advantage</span>
+              </div>
+              <div class="flex gap-3 text-xs text-green/80">
+                <span>Lower cost</span><span>·</span><span>Faster service</span><span>·</span><span>Smarter decisions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 6. AI IN MIS ─── -->
+  <section id="ai" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 5</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">AI in MIS</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">AI extends information systems — not just by automating tasks, but by improving the quality and speed of decisions throughout the organization.</p>
+      </div>
+
+      <!-- AI use cases grid -->
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+        <div class="rounded-2xl border border-border bg-surface p-6 hover:border-accent/40 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Automation</h4>
+          <p class="text-xs text-secondary">Invoice processing, PO matching, expense categorization, data entry</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6 hover:border-accent/40 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-green/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Classification</h4>
+          <p class="text-xs text-secondary">Sentiment analysis, support ticket routing, fraud detection, risk scoring</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6 hover:border-accent/40 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Forecasting</h4>
+          <p class="text-xs text-secondary">Demand prediction, revenue forecasting, churn risk, maintenance scheduling</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6 hover:border-accent/40 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Service</h4>
+          <p class="text-xs text-secondary">Chatbots, virtual agents, personalization engines, self-service portals</p>
+        </div>
+      </div>
+
+      <!-- AI Pipeline visual -->
+      <div class="rounded-2xl border border-border bg-surface p-10 max-w-4xl mx-auto">
+        <h3 class="text-lg font-semibold text-primary text-center mb-8">How It Works — AI Pipeline</h3>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex-1 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <p class="text-xs font-semibold text-primary">Input</p>
+            <p class="text-xs text-secondary mt-1">Raw data, transactions, text, events</p>
+          </div>
+          <div class="flex-shrink-0 text-accent/50 text-xl font-light">→</div>
+          <div class="flex-1 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <p class="text-xs font-semibold text-primary">Model</p>
+            <p class="text-xs text-secondary mt-1">ML algorithm or trained neural network</p>
+          </div>
+          <div class="flex-shrink-0 text-accent/50 text-xl font-light">→</div>
+          <div class="flex-1 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-green/10 border border-green/20 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <p class="text-xs font-semibold text-primary">Output</p>
+            <p class="text-xs text-secondary mt-1">Prediction, label, score, recommendation</p>
+          </div>
+          <div class="flex-shrink-0 text-accent/50 text-xl font-light">→</div>
+          <div class="flex-1 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber/10 border border-amber/20 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <p class="text-xs font-semibold text-primary">Action</p>
+            <p class="text-xs text-secondary mt-1">Alert, routing, automation, decision</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 7. MINI DEMO ─── -->
+  <section id="demo" class="py-28 section-divider">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-3">Section 6 — Interactive</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">IT Support Ticket Classifier</h2>
+        <p class="text-lg text-secondary max-w-2xl mx-auto">A simple demo: how an AI model categorizes incoming IT tickets and routes them automatically, saving time and reducing errors.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="rounded-2xl border border-border bg-surface overflow-hidden">
+          <!-- Demo header -->
+          <div class="border-b border-border px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-500/60"></span>
+                <span class="w-3 h-3 rounded-full bg-amber/60"></span>
+                <span class="w-3 h-3 rounded-full bg-green/60"></span>
+              </div>
+              <span class="text-xs text-secondary font-mono">ticket-classifier.js</span>
+            </div>
+            <span class="metric-chip border border-green/30 text-green bg-green/5 text-xs">Live Demo</span>
+          </div>
+
+          <!-- Demo body -->
+          <div class="p-8">
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Inputs -->
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-medium text-secondary mb-2">Issue Category</label>
+                  <select id="demo-category" class="w-full rounded-xl border border-border bg-base text-primary text-sm px-4 py-3 focus:outline-none focus:border-accent cursor-pointer">
+                    <option value="hardware">Hardware failure</option>
+                    <option value="software">Software crash / bug</option>
+                    <option value="network">Network / connectivity</option>
+                    <option value="account">Account / access issue</option>
+                    <option value="security">Security incident</option>
+                    <option value="data">Data loss / backup</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-secondary mb-2">Urgency Level</label>
+                  <select id="demo-urgency" class="w-full rounded-xl border border-border bg-base text-primary text-sm px-4 py-3 focus:outline-none focus:border-accent cursor-pointer">
+                    <option value="low">Low — can wait</option>
+                    <option value="medium">Medium — within 24 hours</option>
+                    <option value="high">High — impacting productivity</option>
+                    <option value="critical">Critical — system down</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-secondary mb-2">Number of Users Affected</label>
+                  <select id="demo-users" class="w-full rounded-xl border border-border bg-base text-primary text-sm px-4 py-3 focus:outline-none focus:border-accent cursor-pointer">
+                    <option value="1">Just me (1 user)</option>
+                    <option value="team">My team (2–10)</option>
+                    <option value="dept">Department (11–50)</option>
+                    <option value="all">Company-wide (50+)</option>
+                  </select>
+                </div>
+                <button onclick="runClassifier()" class="w-full py-3.5 rounded-xl bg-accent text-white font-semibold text-sm hover:bg-blue-400 transition-colors">
+                  Classify &amp; Route Ticket →
+                </button>
+              </div>
+
+              <!-- Output -->
+              <div id="demo-output" class="rounded-xl border border-border bg-base p-6 min-h-[260px] flex flex-col justify-center">
+                <div class="text-center text-secondary/40">
+                  <svg class="w-10 h-10 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  <p class="text-xs">Select options and click "Classify" to see the AI routing output</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metrics row -->
+            <div id="demo-metrics" class="mt-6 grid grid-cols-3 gap-4 hidden">
+              <div class="rounded-xl border border-border bg-base p-4 text-center">
+                <p class="text-xs text-secondary mb-1">Time Saved</p>
+                <p id="metric-time" class="text-xl font-bold text-green">—</p>
+              </div>
+              <div class="rounded-xl border border-border bg-base p-4 text-center">
+                <p class="text-xs text-secondary mb-1">Routing Accuracy</p>
+                <p id="metric-accuracy" class="text-xl font-bold text-accent">—</p>
+              </div>
+              <div class="rounded-xl border border-border bg-base p-4 text-center">
+                <p class="text-xs text-secondary mb-1">Priority Score</p>
+                <p id="metric-priority" class="text-xl font-bold text-primary">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-secondary/50 text-center mt-4">This demo uses rule-based logic to simulate how a trained classifier would route tickets. No external APIs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 8. CONCLUSION ─── -->
+  <section id="conclusion" class="py-28 section-divider" style="background:linear-gradient(180deg, #0B1220 0%, #101B33 100%)">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <p class="text-xs font-semibold tracking-widest text-accent uppercase mb-6">Conclusion</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-8 leading-tight">
+        MIS connects<br/>
+        <span class="text-accent">strategy</span> to <span class="text-green">execution</span>
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-4 mb-12 text-left">
+        <div class="rounded-2xl border border-border bg-surface p-6">
+          <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mb-3">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Systems Integration</h4>
+          <p class="text-xs text-secondary">CRM, ERP, and SCM create value only when they share data and eliminate silos. Integration is architecture.</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6">
+          <div class="w-8 h-8 rounded-lg bg-green/10 flex items-center justify-center mb-3">
+            <svg class="w-4 h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">Data Quality</h4>
+          <p class="text-xs text-secondary">The quality of decisions depends entirely on the quality of the data behind them. Governance is not optional.</p>
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6">
+          <div class="w-8 h-8 rounded-lg bg-amber/10 flex items-center justify-center mb-3">
+            <svg class="w-4 h-4 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h4 class="font-semibold text-primary text-sm mb-2">IT Governance</h4>
+          <p class="text-xs text-secondary">Policies, standards, and controls ensure IT investments align with business goals and manage risk effectively.</p>
+        </div>
+      </div>
+
+      <!-- Final quote card -->
+      <div class="rounded-2xl border border-accent/30 bg-accent/5 p-10 mb-10">
+        <p class="text-2xl md:text-3xl font-semibold text-primary leading-snug">
+          "Technology is only strategic when it<br class="hidden md:block"/>
+          <span class="text-accent">changes how the business operates.</span>"
+        </p>
+        <p class="text-secondary text-sm mt-4">— Core thesis of VSB2006</p>
+      </div>
+
+      <div class="text-secondary/50 text-xs space-y-1">
+        <p>VSB2006 · Strategic Information Technology · Spring 2026</p>
+        <p>Villanova School of Business · Prof. Andreas Graesser</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="border-t border-border py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-secondary/50">
+      <span>VSB2006 · Villanova University · Spring 2026</span>
+      <span>Strategic Information Technology · Midterm Presentation</span>
+      <span>Prof. Andreas Graesser</span>
+    </div>
+  </footer>
+
+  <!-- ─── JS: DEMO LOGIC ─── -->
+  <script>
+    const routingRules = {
+      security:  { team: 'Security Operations', color: '#F59E0B', icon: '🔒' },
+      data:      { team: 'Data Engineering',    color: '#F59E0B', icon: '💾' },
+      network:   { team: 'Network Operations',  color: '#3B82F6', icon: '🌐' },
+      hardware:  { team: 'Field Support',       color: '#3B82F6', icon: '🖥️' },
+      software:  { team: 'App Support (L2)',    color: '#22C55E', icon: '💻' },
+      account:   { team: 'Identity & Access',   color: '#22C55E', icon: '🔑' },
+    };
+
+    const urgencyScore = { low: 1, medium: 3, high: 6, critical: 10 };
+    const usersScore   = { '1': 1, team: 2, dept: 5, all: 10 };
+    const slaHours     = { 1: 72, 2: 48, 3: 24, 4: 8, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.25, 10: 0.1 };
+
+    function runClassifier() {
+      const cat     = document.getElementById('demo-category').value;
+      const urgency = document.getElementById('demo-urgency').value;
+      const users   = document.getElementById('demo-users').value;
+      const rule    = routingRules[cat];
+
+      const score   = Math.min(10, Math.round((urgencyScore[urgency] * 0.6) + (usersScore[users] * 0.4)));
+      const sla     = slaHours[score] || 1;
+      const slaStr  = sla < 1 ? Math.round(sla * 60) + ' min' : sla + ' hr';
+      const saved   = { low: '4.2 hrs', medium: '2.8 hrs', high: '1.5 hrs', critical: '47 min' }[urgency];
+      const accuracy = (91 + Math.floor(Math.random() * 7)) + '%';
+
+      document.getElementById('demo-output').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${rule.icon}</span>
+            <div>
+              <p class="text-xs text-secondary font-medium uppercase tracking-wide">Routed to</p>
+              <p class="text-lg font-bold text-primary">${rule.team}</p>
+            </div>
+          </div>
+          <div class="border-t border-border pt-4 space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-secondary">Priority Score</span>
+              <span class="font-semibold" style="color:${rule.color}">${score}/10</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-secondary">SLA Target</span>
+              <span class="font-semibold text-primary">${slaStr}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-secondary">Auto-notify</span>
+              <span class="text-green font-semibold">✓ Manager + Team</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-secondary">Escalation Rule</span>
+              <span class="text-primary font-semibold">${score >= 7 ? 'Auto-escalate in 30 min' : 'Standard SLA'}</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-base border border-border px-4 py-3 text-xs text-secondary">
+            <span class="text-accent font-medium">AI Decision Logic:</span> Category weight (60%) + Impact weight (40%) → score ${score}/10 → routed to ${rule.team}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('metric-time').textContent = saved;
+      document.getElementById('metric-accuracy').textContent = accuracy;
+      document.getElementById('metric-priority').textContent = score + '/10';
+      document.getElementById('demo-metrics').classList.remove('hidden');
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
